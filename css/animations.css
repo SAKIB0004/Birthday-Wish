@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Keyframes & Reduced Motion Rules
+   ========================================================================== */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flower-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--sway), 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes finalFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes finalBloom {
+  0%,
+  100% {
+    transform: scale(0.94) rotate(-4deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.08) rotate(4deg);
+    opacity: 1;
+  }
+}
+
+@keyframes finalPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes giftCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes secretShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes secretReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes starPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes storyTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .final-screen,
+  .final-flower,
+  .final-heart {
+    animation: none !important;
+  }
+
+  .gift-box,
+  .gift-lid,
+  .gift-stage {
+    transition: none !important;
+  }
+
+  .gift-card.visible {
+    animation: none;
+  }
+
+  .secret-screen.shake .secret-lock,
+  .secret-feedback.error,
+  .secret-unlocked,
+  .unlocked-star {
+    animation: none;
+  }
+
+  .envelope-flap,
+  .letter-paper,
+  .wax-seal,
+  .envelope-stage {
+    transition: none !important;
+  }
+
+  .unfolded-letter,
+  .story-copy.reveal-copy {
+    animation: none;
+  }
+}

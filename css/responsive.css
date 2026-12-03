@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Responsive Rules (max-width: 480px)
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .birthday-card {
+    padding: 24px 8px;
+  }
+
+  .birthday-card p {
+    font-size: 14px;
+  }
+
+  #pixelHeart {
+    grid-template-columns: repeat(9, 10px);
+    gap: 3px;
+  }
+
+  .pixel {
+    width: 10px;
+    height: 10px;
+  }
+
+  .final-screen {
+    padding: 24px 16px;
+  }
+
+  .final-wish {
+    font-size: 14px !important;
+  }
+
+  .final-wish-soft {
+    font-size: 13px !important;
+  }
+
+  .gift-screen {
+    padding: 24px 15px;
+  }
+
+  .gift-box {
+    margin-top: 34px;
+  }
+
+  .gift-card {
+    padding: 22px 18px;
+  }
+
+  .gift-card-title {
+    font-size: 28px;
+  }
+
+  .gift-wish p {
+    font-size: 14px;
+  }
+
+  .letter-screen {
+    padding: 24px 15px;
+  }
+
+  .envelope {
+    height: 165px;
+  }
+
+  .letter-body {
+    font-size: 15px;
+    min-height: 250px;
+  }
+
+  .unfolded-letter {
+    padding: 20px;
+  }
+
+  .story-screen {
+    padding: 28px 17px;
+  }
+
+  .story-copy {
+    min-height: 135px;
+    font-size: 14px !important;
+  }
+
+  .story-controls {
+    gap: 8px;
+  }
+
+  .story-nav {
+    padding: 0 14px;
+    font-size: 9px;
+  }
+}

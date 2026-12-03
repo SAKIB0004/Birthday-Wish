@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A Special Day for Abisha</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <canvas id="gl"></canvas>
+
+  <div id="birthday-ui">
+    <section class="birthday-card" id="intro">
+      <!-- <div class="eyebrow">A LITTLE SURPRISE, JUST FOR YOU</div> -->
+      <h1>Hey, <span>Abisha!</span></h1>
+      <p>Some days deserve a little extra sparkle.<br>And today is one of those days.</p>
+      <button class="surprise-button" id="startBtn">A LITTLE SOMETHING FOR YOU&nbsp; ✧</button>
+    </section>
+
+    <section class="birthday-card" id="birthday-message" aria-live="polite">
+      <div class="eyebrow">TODAY IS ALL ABOUT YOU</div>
+      <h2>Happy Birthday,<br>Tasnuva Islam Abisha!</h2>
+      <div class="letter">
+        <p>Wishing you a day filled with genuine smiles, lovely surprises, and all the little things that make you
+          happy.</p>
+        <p>May the year ahead bring you new adventures, beautiful memories, success, and countless reasons to smile.
+          Keep shining and being wonderfully you!</p>
+        <p>Have the happiest birthday. You deserve all the good things life has to offer.</p>
+      </div>
+      <div class="tiny-heart">♡</div>
+      <button class="surprise-button" id="close-surprise">WISHING YOU ENDLESS SMILES &nbsp; ♡</button>
+    </section>
+
+    <section class="birthday-card extra-screen" id="loading" aria-live="polite">
+      <div class="eyebrow">A LITTLE HEART IS ON ITS WAY</div>
+      <h2 class="screen-heading">Preparing something special...</h2>
+      <div id="pixelHeart" aria-label="Pixel heart loading animation"></div>
+      <div class="progress-track">
+        <div id="progress"></div>
+      </div>
+      <p id="percent">0%</p>
+      <p id="loadingText">Mengumpulkan semua hal indah...</p>
+    </section>
+
+    <section class="birthday-card extra-screen" id="reveal" aria-live="polite">
+      <div class="eyebrow">A DAY AS LOVELY AS YOU</div>
+      <h2 class="screen-heading">Happy Birthday,<br><span class="name-highlight">Tasnuva Islam Abisha!</span></h2>
+      <p>May your days bloom with happiness, your heart stay full of hope, and your year be filled with beautiful
+        surprises.</p>
+      <p>Keep smiling, keep shining, and never stop being your wonderful self.</p>
+      <div class="tiny-heart">♡</div>
+      <p class="signature">With warmest wishes, just for you.</p>
+      <button class="surprise-button" id="letter-start">A FEW WORDS FOR YOU&nbsp; ✧</button>
+    </section>
+
+    <!-- <section class="birthday-card extra-screen story-screen" id="storytelling" aria-live="polite">
+      <div class="eyebrow" id="story-kicker">A FEW THOUGHTS, JUST FOR YOU</div>
+      <div class="story-counter" id="story-counter">01 / 03</div>
+      <div class="story-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      <h2 class="screen-heading story-title" id="story-title">A Beautiful Presence</h2>
+      <p class="story-copy" id="story-copy">Some people have a way of making even ordinary moments feel a little
+        brighter.</p>
+      <div class="story-dots" id="story-dots" aria-label="Story progress">
+        <span class="active"></span><span></span><span></span>
+      </div>
+      <div class="story-controls">
+        <button class="story-nav secondary" id="story-prev" type="button" disabled>PREVIOUS</button>
+        <button class="story-nav primary" id="story-next" type="button">NEXT THOUGHT&nbsp; →</button>
+      </div>
+      <p class="story-footnote">Take your time. There is no rush.</p>
+    </section> -->
+
+    <section class="birthday-card extra-screen letter-screen" id="personal-letter" aria-live="polite">
+      <div class="eyebrow">SOMETHING I WANTED YOU TO READ</div>
+      <div class="letter-heading">A little note, <span>for you.</span></div>
+      <!-- <p class="letter-intro" id="letter-intro">Some words are better kept in a letter. Take your time.</p> -->
+      <div class="envelope-stage" id="envelope-stage">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the sealed letter">
+          <div class="envelope-back"></div>
+          <div class="letter-paper"><span>For Abisha</span><i>With warmth, always</i></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">A</div>
+        </div>
+        <button class="story-nav primary letter-open" id="open-letter" type="button">BREAK THE SEAL&nbsp; ✧</button>
+        <p class="letter-hint">A small note has been waiting here for you.</p>
+      </div>
+      <article class="unfolded-letter" id="unfolded-letter" aria-live="polite">
+        <div class="letter-topline"><span>A PERSONAL NOTE</span><span>✦</span></div>
+        <div class="letter-body" id="letter-body"></div>
+        <p class="letter-signoff" id="letter-signoff"></p>
+        <div class="letter-bottom-ornament">— &nbsp; with a little thought &nbsp; —</div>
+        <button class="story-nav primary" id="letter-finish" type="button">KEEP THIS MOMENT&nbsp; ✧</button>
+      </article>
+      <!-- <button class="story-nav secondary letter-back" id="letter-back" type="button">BACK TO THE THOUGHTS</button> -->
+    </section>
+
+    <section class="birthday-card extra-screen final-screen" id="final-birthday" aria-live="polite">
+      <div class="final-stars" aria-hidden="true"><span>✦</span><i>✧</i><b>·</b><em>✦</em><small>✧</small></div>
+      <div class="eyebrow">AND BEFORE THIS LITTLE SURPRISE ENDS...</div>
+      <div class="final-flower" aria-hidden="true">✿</div>
+      <h2 class="final-heading">Happy Birthday,<br><span>Tasnuva Islam Abisha.</span></h2>
+      <div class="final-rule"><span></span> ✦ <span></span></div>
+      <p class="final-wish">May this new chapter be gentle with your heart, generous with its opportunities, and full of
+        moments that remind you how beautiful life can be.</p>
+      <p class="final-wish final-wish-soft">Keep becoming, keep blooming, and keep finding little reasons to smile. The
+        world is brighter with your own kind of light in it.</p>
+      <p class="final-signoff">Wishing you a beautiful year ahead.</p>
+      <div class="final-heart" aria-hidden="true">♡</div>
+      <button class="story-nav primary" id="replay-surprise" type="button">EXPERIENCE IT AGAIN&nbsp; ↺</button>
+      <!-- <p class="final-footnote">A little surprise, made with warmth.</p> -->
+    </section>
+  </div>
+
+  <script defer src="js/main.js"></script>
+  <script defer src="js/flower-background.js"></script>
+  <script defer src="js/music.js"></script>
+  <script defer src="js/flower-rain.js"></script>
+  <script defer src="js/pixel-heart.js"></script>
+  <script defer src="js/letter.js"></script>
+</body>
+
+</html>

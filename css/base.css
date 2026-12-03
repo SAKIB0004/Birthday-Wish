@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Base Layout & WebGL Fallback Styles
+   ========================================================================== */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#birthday-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(20, 5, 13, 0.24), rgba(0, 0, 0, 0.55));
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.extra-screen {
+  display: none;
+}
+
+/* Fallback background when WebGL is unavailable */
+body.webgl-unavailable {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(111, 39, 73, 0.42) 0%, rgba(49, 14, 32, 0.26) 32%, transparent 67%),
+    radial-gradient(ellipse at 18% 82%, rgba(217, 154, 181, 0.09), transparent 38%),
+    linear-gradient(145deg, #08070b, #160914 55%, #08070b);
+}
+
+body.webgl-unavailable::before {
+  content: "✧";
+  position: fixed;
+  z-index: 0;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  color: rgba(217, 154, 181, 0.18);
+  font: clamp(180px, 32vw, 420px) / 1 Georgia, serif;
+  text-shadow: 0 0 70px rgba(217, 154, 181, 0.12);
+  pointer-events: none;
+}
+
+body.webgl-unavailable #birthday-ui {
+  position: relative;
+  z-index: 1;
+}
