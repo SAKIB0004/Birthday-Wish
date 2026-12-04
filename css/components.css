@@ -1047,137 +1047,100 @@
   animation: finalFade 1.2s both;
 }
 
-/* --------------------------------------------------------------------------
-   Final-scene transparency (only active while .final-scene is on #birthday-ui).
-   These are overrides, so the original .final-screen style above is untouched.
+/* Keep final birthday screen within the viewport */
+#final-birthday {
+  box-sizing: border-box;
+  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
 
-   TO RESTORE THE OLD LOOK: comment out / delete this block, or remove the
-   "final-scene" class toggle in js/letter.js.
-   -------------------------------------------------------------------------- */
-#birthday-ui.final-scene {
-  background: radial-gradient(ellipse at center, rgba(20, 5, 13, 0.08), rgba(0, 0, 0, 0.22));
-}
-
-#birthday-ui.final-scene .final-screen {
-  background:
-    radial-gradient(ellipse at 50% 30%, rgba(104, 37, 67, 0.16), transparent 58%),
-    linear-gradient(150deg, rgba(30, 10, 23, 0.5), rgba(5, 5, 8, 0.55));
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-.final-stars {
-  position: relative;
-  height: 23px;
-  color: #d5ad65;
-  font: 15px Georgia, serif;
-}
-
-.final-stars span,
-.final-stars i,
-.final-stars b,
-.final-stars em,
-.final-stars small {
-  position: absolute;
-  font-style: normal;
-}
-
-.final-stars span {
-  left: 15%;
-  top: 2px;
-}
-
-.final-stars i {
-  left: 29%;
-  top: 10px;
-  color: #d99ab5;
-}
-
-.final-stars b {
-  left: 50%;
-  top: 0;
-  font-size: 20px;
-}
-
-.final-stars em {
-  right: 26%;
-  top: 8px;
-}
-
-.final-stars small {
-  right: 12%;
-  top: 0;
-  color: #d99ab5;
-}
-
-.final-flower {
-  margin: 12px 0 5px;
-  color: #d99ab5;
-  font: 46px Georgia, serif;
-  text-shadow: 0 0 30px rgba(217, 154, 181, 0.4);
-  animation: finalBloom 3s ease-in-out infinite;
-}
-
-.final-heading {
-  margin: 13px 0 19px !important;
-  color: #f7eaf0 !important;
-  font: 400 clamp(35px, 6.2vw, 56px) / 1.13 Georgia, serif !important;
-}
-
-.final-heading span {
-  color: #d99ab5;
-  font-style: italic;
-}
-
-.final-rule {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  gap: 12px;
-  color: #d5ad65;
-  font-size: 12px;
-  margin: 0 auto 21px;
+  align-items: center;
+
+  padding: 15px 20px;
+  gap: 0;
 }
 
-.final-rule span {
-  width: 56px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(213, 173, 101, 0.75));
+/* Compact spacing */
+#final-birthday .final-flower {
+  margin: 5px 0;
+  font-size: 38px;
 }
 
-.final-rule span:last-child {
-  transform: rotate(180deg);
+#final-birthday .final-heading {
+  margin: 7px 0 12px !important;
+  font-size: clamp(27px, 5vw, 48px) !important;
+  line-height: 1.08 !important;
 }
 
-.final-wish {
-  max-width: 490px;
-  margin: 0 auto 14px !important;
-  color: rgba(255, 244, 248, 0.84) !important;
-  font: 16px / 1.9 Georgia, serif !important;
+#final-birthday .final-rule {
+  margin-bottom: 12px;
 }
 
-.final-wish-soft {
-  color: rgba(255, 235, 243, 0.66) !important;
-  font-style: italic !important;
+#final-birthday .final-wish {
+  margin-bottom: 8px !important;
   font-size: 14px !important;
+  line-height: 1.55 !important;
 }
 
-.final-signoff {
-  margin: 22px 0 8px !important;
-  color: #d5ad65 !important;
-  font: italic 17px Georgia, serif !important;
+#final-birthday .final-wish-soft {
+  font-size: 13px !important;
 }
 
-.final-heart {
-  color: #d99ab5;
-  font: 29px Georgia, serif;
-  margin: 7px 0 20px;
-  animation: finalPulse 2.3s ease-in-out infinite;
+#final-birthday .final-signoff {
+  margin: 10px 0 3px !important;
+  font-size: 15px !important;
 }
 
-.final-footnote {
-  margin: 15px 0 0 !important;
-  color: rgba(255, 245, 249, 0.38) !important;
-  font: italic 11px Georgia, serif !important;
-  letter-spacing: 0.04em;
+#final-birthday .final-heart {
+  margin: 3px 0 8px;
+  font-size: 25px;
+}
+
+#final-birthday #replay-surprise {
+  margin-top: 5px;
+}
+
+/* Short-height screens */
+@media (max-height: 700px) {
+  #final-birthday {
+    padding: 8px 15px;
+  }
+
+  #final-birthday .final-stars {
+    height: 15px;
+  }
+
+  #final-birthday .final-flower {
+    font-size: 28px;
+    margin: 2px 0;
+  }
+
+  #final-birthday .final-heading {
+    font-size: clamp(24px, 4vw, 36px) !important;
+    margin: 5px 0 8px !important;
+  }
+
+  #final-birthday .final-rule {
+    margin-bottom: 7px;
+  }
+
+  #final-birthday .final-wish {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 5px !important;
+  }
+
+  #final-birthday .final-signoff {
+    margin: 6px 0 2px !important;
+    font-size: 13px !important;
+  }
+
+  #final-birthday .final-heart {
+    font-size: 20px;
+    margin: 2px 0 4px;
+  }
 }
