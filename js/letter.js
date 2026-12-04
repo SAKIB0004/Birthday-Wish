@@ -39,20 +39,20 @@
         paper.style.display = 'block';
         paper.classList.add('visible');
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced) {
-          body.textContent = fullLetter.replace(/\\n/g, '\n');
-          signoff.textContent = 'With a warm thought,';
-          return;
-        }
+        // if (reduced) {
+        //   body.textContent = fullLetter.replace(/\\n/g, '\n');
+        //   signoff.textContent = 'With a warm thought,';
+        //   return;
+        // }
         let index = 0;
         const text = fullLetter.replace(/\\n/g, '\n');
         typingTimer = window.setInterval(() => {
           body.textContent = text.slice(0, index++);
-          if (index > text.length) {
-            clearInterval(typingTimer);
-            typingTimer = null;
-            signoff.textContent = 'With a warm thought,';
-          }
+          // if (index > text.length) {
+          //   clearInterval(typingTimer);
+          //   typingTimer = null;
+          //   signoff.textContent = 'With a warm thought,';
+          // }
         }, 24);
       }, 550);
     }, 900);
